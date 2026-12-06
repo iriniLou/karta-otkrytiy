@@ -1,0 +1,92 @@
+@font-face { font-family: "Lora"; src: url(fonts/lora-cyr.woff2) format("woff2"); font-weight: 400 700; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
+@font-face { font-family: "Lora"; src: url(fonts/lora-lat.woff2) format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; font-display: swap; }
+@font-face { font-family: "Lora"; font-style: italic; src: url(fonts/lora-italic-cyr.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
+/* ===== ОФОРМЛЕНИЕ «Карта открытий» (8–9 классы) ===== */
+:root {
+  --bg: #f4ecdb;
+  --card: #fcf8ef;
+  --ink: #33291f;
+  --muted: #6f6253;
+  --line: #dccdb0;
+  --accent: #a9573a;      /* терракотовый */
+  --green: #5f7552;       /* приглушённый зелёный */
+  --teal: #5a8784;        /* серо-бирюзовый */
+  --ok: #4f6e45;  --ok-bg: #e9efe1;
+  --bad: #a3482f; --bad-bg: #f7e5dd;
+  --focus: #4b3a8f;
+  --radius: 16px;
+  --vis-max: calc(100vh - 12em);
+  --font-head: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+.top h1 { color: var(--accent); }
+.st-title { font-size: 1.6em; margin: 0 0 .5em; }
+.note { color: var(--muted); max-width: 44em; margin: .8em auto; }
+
+.start-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 2em; align-items: center; }
+.start-grid .hero { text-align: left; }
+.start-grid .hero .actions { justify-content: flex-start; }
+.start-grid .hero h2 { font-size: 2.6em; }
+@media (max-width: 1000px) { .start-grid { grid-template-columns: 1fr; } .start-grid .hero { text-align: center; } .start-grid .hero .actions { justify-content: center; } }
+
+/* ---------- карта ---------- */
+.map { position: relative; max-width: calc((100vh - 15em) * 1200 / 640); margin: 0 auto; }
+.map-svg svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 20px rgba(80, 50, 20, .25)); }
+.river { fill: none; stroke: #9db7b2; stroke-width: 26; stroke-linecap: round; opacity: .85; }
+.river.thin { stroke-width: 10; }
+.mt { fill: #b5a07c; } .mt-s { fill: #9a8462; }
+.tr { fill: #7d906a; } .trunk { stroke: #6b5a40; stroke-width: 3; }
+.compass circle { fill: none; stroke: #8a7253; stroke-width: 2; }
+.compass path { fill: #8a7253; } .compass .c2 { fill: #c3ad86; }
+.compass text { font: 700 20px var(--font-head); fill: #6f5a3e; }
+.map-note { font: italic 15px var(--font-head); fill: #7d6a50; }
+.rt { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
+.rt.dash { stroke-dasharray: 2 14; opacity: .8; }
+.rt.solid.just { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.4s .2s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.flag path { stroke: #5b4630; stroke-width: 4; fill: none; }
+.flag path + path { fill: #c8b694; stroke: none; }
+.flag path.on { fill: var(--accent); }
+.flag.start circle { fill: var(--accent); }
+
+.node {
+  position: absolute; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: .2em;
+  background: none; border: none; padding: 0; cursor: pointer;
+}
+.node:disabled { cursor: default; }
+.node .dot {
+  width: 2.4em; height: 2.4em; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 800; font-size: 1.05em; background: #e2d4b6; color: #7d6a50; border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(60, 40, 20, .3);
+}
+.node .nlabel {
+  font-family: var(--font-head); font-weight: 700; font-size: .82em; white-space: nowrap;
+  background: rgba(252, 248, 239, .92); padding: .1em .55em; border-radius: 8px; color: var(--muted);
+}
+.node.active .dot { background: var(--accent); color: #fff; animation: beat 1.5s ease-in-out infinite; }
+.node.active .nlabel { color: var(--accent); }
+.node.done .dot { background: var(--green); color: #fff; }
+.node.done .nlabel { color: var(--ink); }
+.node.active:not(:disabled):hover .dot { transform: scale(1.1); }
+@keyframes beat { 50% { box-shadow: 0 0 0 10px rgba(169, 87, 58, .25); } }
+@media (max-width: 700px) { .node .nlabel { display: none; } .node .dot { width: 2em; height: 2em; } }
+
+.map-head { display: flex; flex-wrap: wrap; gap: .8em 1.5em; align-items: center; justify-content: space-between; margin-bottom: .8em; }
+.map-head h2 { font-size: 1.5em; }
+
+/* открытия */
+.disc { list-style: none; padding: 0; margin: 1em auto 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5em; max-width: 1400px; }
+.disc li { display: flex; gap: .5em; align-items: center; padding: .5em .8em; border-radius: 12px; border: 2px dashed var(--line); color: var(--muted); font-weight: 600; }
+.disc li.on { border-style: solid; border-color: var(--green); background: var(--card); color: var(--ink); }
+.disc .n { flex: 0 0 auto; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; background: var(--line); font-size: .9em; }
+.disc li.on .n { background: var(--green); color: #fff; }
+@media (max-width: 900px) { .disc { grid-template-columns: 1fr 1fr; } }
+
+/* источник и карты */
+.visual-col { display: grid; gap: .8em; align-content: start; }
+.visual-col .visual { position: static; }
+.maps .visual img { max-height: 31vh; }
+.visual-col:not(.maps) .visual img { max-height: 46vh; }
+.transcript { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: .7em 1em; font-size: .95em; }
+.transcript p { margin: .3em 0 0; font-family: var(--font-head); font-style: italic; }

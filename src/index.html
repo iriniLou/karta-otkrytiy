@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карта открытий</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4603f'/%3E%3Cpath d='M5 9l7-3 8 3 7-3v17l-7 3-8-3-7 3z' fill='%23f3e7cc'/%3E%3C/svg%3E">
+<!--
+  «Карта открытий» — интерактив для «Разговоров о важном» (14.12.2026), 8–9 классы.
+  Файлы: data.js — все тексты; app.js — логика; core.js / core.css — общие функции и оформление;
+  style.css — цвета и оформление этого интерактива; img/ — картинки.
+  Открыть: двойной клик по index.html (интернет не нужен).
+-->
+<link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1 id="title">Карта открытий<span class="sub" id="subtitle"></span></h1>
+  <span class="progress-text" id="progress" aria-live="polite"></span>
+  <div id="restart"></div>
+</header>
+
+<main id="main"></main>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
