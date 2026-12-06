@@ -1,13 +1,13 @@
 /* ===== ЛОГИКА «Карта открытий» ===== */
 "use strict";
 
-// остановки и отрезки маршрута на условной карте (холст 1600 × 1000, слои от дизайнера)
-const NODES = [[145, 735], [410, 570], [690, 465], [1010, 350], [1400, 240]];
+// остановки и отрезки маршрута на условной карте (холст 1448 × 1086, координаты от дизайнера)
+const NODES = [[555, 956], [768, 780], [1010, 570], [995, 365], [1015, 155]];
 const SEGS = [
-  "M145 735 C251 680 309 610 410 570",
-  "M410 570 C522 515 584 505 690 465",
-  "M690 465 C818 410 888 390 1010 350",
-  "M1010 350 C1166 295 1252 280 1400 240"
+  "M555 956 Q657 847 768 780",
+  "M768 780 Q896 669 1010 570",
+  "M1010 570 Q1090 450 995 365",
+  "M995 365 Q1028 250 1015 155"
 ];
 
 let done = [];
@@ -16,10 +16,9 @@ let justDone = -1;
 function mapSVG() {
   // отрезок k ведёт от остановки k к k+1 и становится сплошным, когда остановка k пройдена
   const route = SEGS.map((d, k) => `<path d="${d}" class="rt ${done[k] ? "solid" : "dash"} ${k === justDone ? "just" : ""}"/>`).join("");
-  return `<svg viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-    <image href="img/map-bg.svg" width="1600" height="1000"/>
+  return `<svg viewBox="0 0 1448 1086" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+    <image href="img/map-bg.webp" width="1448" height="1086"/>
     ${route}
-    <text class="map-note" x="800" y="958" text-anchor="middle">Условная схема · не исторический маршрут</text>
   </svg>`;
 }
 
@@ -30,7 +29,7 @@ function mapView(clickable) {
     const st = done[i] ? "done" : i === active ? "active" : "locked";
     const label = `Остановка ${i + 1}. ${DATA.stops[i].title}` + (done[i] ? " — пройдена" : i === active ? " — открыть" : " — пока закрыта");
     wrap.append(h("button", {
-      class: "node " + st, type: "button", style: `left:${x / 16}%;top:${y / 10}%`,
+      class: "node " + st, type: "button", style: `left:${x / 14.48}%;top:${y / 10.86}%`,
       disabled: !(clickable && st === "active"), "aria-label": label,
       onclick: () => stopScreen(i)
     },
@@ -155,7 +154,7 @@ function finalScreen() {
   show(h("section", { class: "screen" },
     h("div", { class: "hero" },
       h("h2", {}, DATA.final.heading),
-      h("img", { class: "fin-map", src: "img/map-done.svg", alt: "Условная карта с полностью пройденным маршрутом" }),
+      h("img", { class: "fin-map", src: "img/map-done.webp", alt: "Условная карта с полностью пройденным маршрутом" }),
       discoveries(),
       h("p", { class: "final-msg" }, "«" + DATA.final.text + "»"),
       h("p", { class: "class-q" }, h("b", {}, "Вопрос: "), DATA.final.question),

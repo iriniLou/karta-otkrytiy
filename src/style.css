@@ -30,14 +30,13 @@
 @media (max-width: 1000px) { .start-grid { grid-template-columns: 1fr; } .start-grid .hero { text-align: center; } .start-grid .hero .actions { justify-content: center; } }
 
 /* ---------- карта ---------- */
-.map { position: relative; max-width: calc((100vh - 15em) * 1600 / 1000); margin: 0 auto; }
+.map { position: relative; width: 100%; max-width: calc((100vh - 15em) * 1448 / 1086); margin: 0 auto; }
 .map-svg svg { width: 100%; height: auto; display: block; border-radius: 18px; filter: drop-shadow(0 8px 20px rgba(80, 50, 20, .25)); }
-.map-note { font: italic 22px var(--font-head); fill: #7d6a50; }
 .rt { fill: none; stroke: #ac634d; stroke-width: 9; stroke-linecap: round; }
 .rt.dash { stroke-dasharray: 13 14; opacity: .85; }
 .rt.solid.just { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.4s .2s ease forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.fin-map { display: block; width: 100%; max-width: calc(36vh * 1.6); margin: .5em auto 0; border-radius: 16px; box-shadow: 0 6px 18px rgba(80, 50, 20, .2); }
+.fin-map { display: block; width: 100%; max-width: calc(36vh * 1448 / 1086); margin: .5em auto 0; border-radius: 16px; box-shadow: 0 6px 18px rgba(80, 50, 20, .2); }
 
 .node {
   position: absolute; transform: translate(-50%, -50%);
